@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traductor Morse Elegante</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="translator.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="card">
+      <header class="card__header">
+        <div>
+          <p class="eyebrow">Herramienta interactiva</p>
+          <h1>Traductor Morse</h1>
+          <p class="subtitle">Convención ITU: deja <strong>tres espacios</strong> entre letras y <strong>siete espacios</strong> entre palabras al escribir Morse.</p>
+        </div>
+        <div class="mode-toggle" role="group" aria-label="Modo de traducción">
+          <button class="mode-btn active" data-mode="text-to-morse">Texto → Morse</button>
+          <button class="mode-btn" data-mode="morse-to-text">Morse → Texto</button>
+        </div>
+      </header>
+
+      <section class="standards" aria-label="Convención internacional">
+        <h2>Separación oficial (ITU)</h2>
+        <ul>
+          <li>Punto (·) = 1 unidad de tiempo</li>
+          <li>Raya (—) = 3 unidades</li>
+          <li>Entre partes de una letra = 1 unidad</li>
+          <li>Entre letras = 3 unidades</li>
+          <li>Entre palabras = 7 unidades</li>
+        </ul>
+        <small>Fuente: <a href="https://es.wikipedia.org/wiki/C%C3%B3digo_morse" target="_blank" rel="noreferrer">Código Morse (ITU)</a></small>
+      </section>
+
+      <section class="info-banner" aria-live="polite">
+        <article class="info-banner__item">
+          <h3>Consejo</h3>
+          <p id="hint">Selecciona un modo para ver el ejemplo.</p>
+        </article>
+        <article class="info-banner__item">
+          <h3>Estado</h3>
+          <p id="status">Esperando entrada…</p>
+        </article>
+      </section>
+
+      <section class="panels">
+        <article class="panel">
+          <div class="panel__label">
+            <span>Entrada</span>
+          </div>
+          <textarea id="input" rows="6" spellcheck="false" placeholder="Escribe aquí..."></textarea>
+          <div class="panel__actions">
+            <button id="clear" class="ghost-btn" type="button">Limpiar</button>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel__label">
+            <span>Salida</span>
+          </div>
+          <textarea id="output" rows="6" readonly placeholder="Tu resultado aparecerá aquí"></textarea>
+          <div class="panel__actions">
+            <button id="copy" class="ghost-btn" type="button">Copiar</button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="card__footer">
+        <button id="translate" class="primary-btn" type="button">Traducir</button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="translator.js"></script>
+</body>
+</html>
